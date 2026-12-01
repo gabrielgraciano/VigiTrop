@@ -35,3 +35,14 @@ services:
     environment:
       SHINY_LOG_STDERR: "1"  # logs do app em `docker compose logs`
     restart: unless-stopped
+    # Proteções do disco da VM, que é dividida com o Garu (em 01/12/2026, a
+    # pasta temporária do R encheu os 98 GB e derrubou o app):
+    # - /tmp em memória, com teto: se algo voltar a crescer ali, só o app falha;
+    # - log do container com rotação (3 arquivos de 10 MB).
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

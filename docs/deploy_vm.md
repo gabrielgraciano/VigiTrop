@@ -152,6 +152,23 @@ cd ~/vigitrop && sudo cp -a data/gold.anterior/. data/gold/ && sudo docker compo
 
 Num computador com CPU moderna (o PC, ou a VM depois de trocar o tipo de CPU), dá para rodar o pipeline direto com `scripts/atualizar_dados.sh`.
 
+## Se o app cair
+
+Com a VPN ligada, na VM:
+
+```bash
+sudo docker ps -a --filter name=vigitrop          # o container está Up?
+curl -s -o /dev/null -w "%{http_code}\n" http://localhost:2102/   # 200 = app ok; aí o problema é o proxy (TI)
+sudo docker compose -p vigitrop logs --tail 40 app
+df -h /                                            # disco cheio derruba o app
+```
+
+- Container parado: `cd ~/vigitrop && sudo docker compose -p vigitrop up -d app`.
+- Erro depois de uma atualização dos dados: volte ao gold anterior (comando acima, na seção do cron).
+- Disco cheio: veja quem ocupa com `sudo docker ps -a --size` e `sudo du -xh --max-depth=1 / | sort -h | tail`. Se for o `vigitrop-app-1`, recrie o container (`sudo docker compose -p vigitrop up -d --force-recreate app`): o que ele gravou por dentro some, e os dados ficam, porque estão em `data/gold`.
+
+**Incidente de 01/12/2026:** o disco de 98 GB encheu e o app passou a responder 500. O `vigitrop-app-1` tinha 42 GB gravados em `/tmp`: com `options(sass.cache = FALSE)` no `global.R`, o bslib compilava o tema a cada abertura de página numa pasta nova (até 8 MB por visita), que nunca era apagada. Corrigido com o cache do sass numa pasta temporária de cada processo (testado: 130 aberturas, nenhuma pasta nova). O `docker-compose.yml` passou a montar o `/tmp` do app em memória, com teto de 1 GB, e a girar o log do container (3 arquivos de 10 MB): se algo voltar a crescer, só o app falha, sem encher o disco que o Garu também usa.
+
 ## 7. Limpeza (só depois de alguns dias estável)
 
 ```bash
