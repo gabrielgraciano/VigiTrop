@@ -4,11 +4,9 @@
 
 **App:** [vigitrop.unifesp.br](https://vigitrop.unifesp.br), hospedado pelo Departamento de Medicina Preventiva da UNIFESP.
 
+Apresentado na Reunião Anual da RBras (Região Brasileira da Sociedade Internacional de Biometria).
+
 [English summary](#english-summary)
-
-**[PREENCHER: quem usa o app hoje. Exemplo: "Usado em aulas de epidemiologia da UNIFESP e por ..."]**
-
-**[PREENCHER: trabalho na RBras, com título, ano e link.]**
 
 ## Doenças
 
@@ -77,4 +75,4 @@ Código sob a [licença MIT](LICENSE). Sugestões e erros: abra uma [issue](http
 
 ## English summary
 
-VigiTrop is an open-source observatory for 9 neglected tropical diseases in Brazil: dengue, chikungunya, acute Chagas disease, schistosomiasis, leprosy, visceral and cutaneous leishmaniasis, snakebite envenoming and human rabies. It turns the national notifiable disease records (SINAN, 2007 onward) into maps, time series, age pyramids and joinpoint trend analyses. You can break each disease down by state, municipality, sex, age and race. Case definitions follow the Brazilian Ministry of Health indicators. A GitHub Actions workflow rebuilds the data every month and publishes it as a release. The app runs at [vigitrop.unifesp.br](https://vigitrop.unifesp.br), hosted by the Department of Preventive Medicine at the Federal University of São Paulo (UNIFESP). The stack is a Python + DuckDB pipeline, an R/Shiny app and Docker, and the code is under the MIT license.
+VigiTrop is an open-source observatory for 9 neglected tropical diseases in Brazil: dengue, chikungunya, acute Chagas disease, schistosomiasis, leprosy, visceral and cutaneous leishmaniasis, snakebite envenoming and human rabies. It turns the national notifiable disease records (SINAN, 2007 onward) into maps, time series, age pyramids and joinpoint trend analyses. You can break each disease down by state, municipality, sex, age and race. Case definitions follow the Brazilian Ministry of Health indicators. A GitHub Actions workflow rebuilds the data every month and publishes it as a release. The app runs at [vigitrop.unifesp.br](https://vigitrop.unifesp.br), hosted by the Department of Preventive Medicine at the Federal University of São Paulo (UNIFESP). The project was presented at the annual meeting of RBras, the Brazilian Region of the International Biometric Society. The stack is a Python + DuckDB pipeline, an R/Shiny app and Docker, and the code is under the MIT license.
