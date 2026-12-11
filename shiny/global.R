@@ -8,10 +8,13 @@ suppressPackageStartupMessages({
   library(highcharter)
 })
 
-# Sem cache do sass em disco: com / e /app_ec/, o shiny-server sobe processos R
-# separados que escreveriam no mesmo app_cache/sass ao mesmo tempo. Compilar o
-# CSS a cada processo leva menos de 1 s.
-options(sass.cache = FALSE)
+# Cache do sass dentro da pasta temporária do próprio processo R: com / e
+# /app_ec/, o shiny-server sobe processos R separados, e um app_cache/sass comum
+# seria escrito por todos ao mesmo tempo. Não use sass.cache = FALSE: sem cache,
+# o bslib compila o tema a cada visita e grava o CSS numa pasta bslib-* nova no
+# /tmp, que só some quando o processo termina. Foi isso que encheu o disco da VM
+# em dezembro de 2026 (46 GB em três semanas).
+options(sass.cache = file.path(tempdir(), "sass"))
 
 # ---- estilo -------------------------------------------------------------------
 # Estilo neutro do design system "Gabriel — Data Decks" (skill present-with-data),
