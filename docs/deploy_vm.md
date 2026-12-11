@@ -161,3 +161,21 @@ docker rmi shiny-app-backup mysql-test-backup
 ```
 
 Faça um backup do volume do MySQL antes, se quiser guardar o banco antigo. O dump de 31/08/2026 já está no PC.
+
+## 8. Disco cheio
+
+Em dezembro de 2026 o disco da VM chegou a 100%: o container `vigitrop-app-1` tinha 46 GB de pastas `bslib-*` no `/tmp`. Com `options(sass.cache = FALSE)`, o bslib compilava o tema a cada visita e gravava o CSS numa pasta nova, que só sumia quando o processo R terminava. O `shiny/global.R` agora usa um cache do sass por processo, e o `/tmp` para de crescer.
+
+Para ver se o problema voltou (a coluna SIZE é o que cada container gravou):
+
+```bash
+sudo docker ps -s --format 'table {{.Names}}\t{{.Image}}\t{{.Size}}'
+```
+
+Recriar o container descarta tudo o que ele gravou. Os dados não se perdem, porque o gold fica fora do container. O site fica uns segundos fora do ar:
+
+```bash
+cd ~/vigitrop && sudo docker compose -p vigitrop up -d --force-recreate app
+```
+
+`docker compose restart` não basta: ele reinicia o container, mas mantém o que já foi gravado.
